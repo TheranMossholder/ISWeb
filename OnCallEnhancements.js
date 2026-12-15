@@ -43,6 +43,24 @@
             for(var j=0;j<grid.rows.length;j++){
                 var row=grid.rows[j];
                 hidden.forEach(function(col){if(row.cells[col])row.cells[col].style.display='none';});
+                if(j){
+                    var selectLink=row.querySelector('a[href*="Select$"]');
+                    if(row.onclick || selectLink){
+                        var first=Array.prototype.find.call(row.cells,function(cell){return cell.style.display!=='none';});
+                        var radio=row.querySelector('input.brand-shift-select');
+                        if(first && !radio){
+                            radio=document.createElement('input');radio.type='radio';
+                            radio.name=grid.id+'_shiftSelection';radio.className='brand-shift-select';
+                            radio.setAttribute('aria-label','Select shift '+row.textContent.replace(/\s+/g,' ').trim());
+                            radio.addEventListener('click',(function(shift,link){return function(event){
+                                event.stopPropagation();
+                                if(shift.onclick)shift.click();else if(link)link.click();
+                            };})(row,selectLink));
+                            first.insertBefore(radio,first.firstChild);
+                        }
+                        if(radio)radio.checked=row.classList.contains('gridRowSelected');
+                    }
+                }
                 if(j && contact>=0 && row.cells[contact]){
                     var text=row.cells[contact].textContent.replace(/\u00a0/g,' ').trim();
                     var unassigned=!text || /^(not assigned|unassigned)$/i.test(text);
