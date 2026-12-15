@@ -4,9 +4,11 @@ Shared plum and green styling with all seven answering service brands. This repo
 
 Build with Node.js 18 or newer:
 
-    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.05
+    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.06
 
-The resulting `release/ISWeb-Branding-Public-v0.05.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+The resulting `release/ISWeb-Branding-Public-v0.06.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+
+v0.06 makes SessionEnd.htm identical to Logout.htm, including all seven logos, the logged-out message, and the three-second redirect. Back up and replace SessionEnd.htm when installing; restore it from backup when rolling back.
 
 v0.05 replaces “IS Web application” with “Client Messaging and On Call Portal” in the logout and inactivity logout messages. The three-second redirect remains unchanged.
 
