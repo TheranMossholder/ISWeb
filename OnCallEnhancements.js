@@ -1,8 +1,36 @@
 (function () {
     'use strict';
+    var tooltip=document.createElement('div');
+    tooltip.id='brand-oncall-tooltip';
+    tooltip.className='brand-oncall-tooltip';
+    tooltip.setAttribute('role','tooltip');
+    tooltip.hidden=true;
+    var active=null;
+    function hideTip(){tooltip.hidden=true;if(active)active.removeAttribute('aria-describedby');active=null;}
+    function showTip(link){
+        if(!document.body.contains(tooltip))document.body.appendChild(tooltip);
+        active=link;tooltip.textContent=link.getAttribute('data-brand-instructions');
+        tooltip.hidden=false;link.setAttribute('aria-describedby',tooltip.id);
+        var rect=link.getBoundingClientRect();
+        tooltip.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-tooltip.offsetWidth-8))+'px';
+        var top=rect.bottom+8;
+        if(top+tooltip.offsetHeight>window.innerHeight-8)top=Math.max(8,rect.top-tooltip.offsetHeight-8);
+        tooltip.style.top=top+'px';
+    }
+    document.addEventListener('mouseover',function(e){var link=e.target.closest('[data-brand-instructions]');if(link)showTip(link);else if(!tooltip.contains(e.target))hideTip();});
+    document.addEventListener('focusin',function(e){var link=e.target.closest('[data-brand-instructions]');if(link)showTip(link);else hideTip();});
+    document.addEventListener('focusout',function(e){if(e.target===active)hideTip();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')hideTip();});
+    window.addEventListener('scroll',hideTip,true);
+    window.addEventListener('resize',hideTip);
     function enhance() {
+        hideTip();
         var root=document.querySelector('.brand-oncall');
         if(!root)return;
+        ['lnkBtnAssign','lnkBtnOverride','lnkBtnUnassign'].forEach(function(id){
+            var link=root.querySelector('[id$="'+id+'"]');
+            if(link && link.title){link.setAttribute('data-brand-instructions',link.title);link.removeAttribute('title');}
+        });
         var grid=root.querySelector('table[id$="gridList"]');
         if(grid && grid.rows.length){
             var hidden=[], contact=-1;
