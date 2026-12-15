@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync, deflateRawSync } from 'node:zlib';
 const root = path.dirname(fileURLToPath(import.meta.url));
-export async function buildRelease(input, version='v0.07') {
+export async function buildRelease(input, version='v0.08') {
 if(!/^v\d+\.\d+$/.test(version))throw Error('Version must use v0.03 format');
 const archiveName='ISWeb-Branding-Public-'+version+'.zip';
 if (!input) throw Error('Usage: node build-release.mjs path/to/ISWeb_Upgrade.zip');
@@ -33,7 +33,7 @@ const entries=[];
 const add=(name,data)=>entries.push([name,Buffer.isBuffer(data)?data:Buffer.from(data)]);
 const ids=s=>[...s.matchAll(/\bID="([^"]+)"/g)].map(m=>m[1]).join('|');
 const portalTitle='Client Messaging and On Call Portal';
-const logoutDestination='https://test-server.newtownanswering.com/';
+const logoutDestination='https://custlogin.newtownanswering.com/';
 for(const name of ['Default.aspx','Login.aspx','UserMain.Master','LogOff.aspx','Logout.htm','SessionEnd.htm']) {
   const original=get(name);
   let result=original.replace('<link href="StyleSheet.css" rel="stylesheet" type="text/css" />','<link href="StyleSheet.css" rel="stylesheet" type="text/css" /><link href="BrandOverrides.css" rel="stylesheet" type="text/css" />')
