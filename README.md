@@ -4,9 +4,11 @@ Shared plum and green styling with all seven answering service brands. This repo
 
 Build with Node.js 18 or newer:
 
-    node build-release.mjs "path/to/ISWeb_Upgrade.zip"
+    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.03
 
-The resulting `release/ISWeb-Branding-Public.zip` is an overlay for the existing IS Web installation, not a standalone website. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+The resulting `release/ISWeb-Branding-Public-v0.03.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+
+v0.03 brands the On Call schedule comment banner and calendar month title in plum, with a green accent on the banner and white month navigation links. Calendar day colors and scheduling behavior are unchanged.
 
 Back up Public first. Extract the ZIP into that existing folder, merge Images, and replace matching files. Do not delete existing files. The overlay adds seven logos, BrandOverrides.css, and Logout.html. It leaves Web.config, DLLs, data, and application logic untouched. Hard-refresh the browser after installation.
 
