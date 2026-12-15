@@ -59,6 +59,9 @@ tr.gridRowSelected { background:var(--brand-plum); color:#fff; }
 tr.gridRowSelected a, tr.gridRowSelected a:visited { color:#fff; }
 div.widget h3, div.box h3, div.reportBox>h3, div.confirmationBox>h3, div.modalBox>h3 { background:var(--brand-plum); color:#fff; border-color:var(--brand-plum); }
 /* On Call renders these legacy colors inline; target only its two headers. */
+.brand-oncall-banner { background-color:#4c2842 !important; color:#fff !important; border-color:#4c2842; border-left:4px solid #59ac04; border-radius:6px; }
+.brand-oncall-month, .brand-oncall-month table, .brand-oncall-month td { background-color:#4c2842 !important; color:#fff !important; }
+.brand-oncall-month a, .brand-oncall-month a:visited { color:#fff !important; }
 div[id$="_pnlComment"], div#pnlComment { background-color:var(--brand-plum) !important; color:#fff !important; border-color:var(--brand-plum); border-left:4px solid var(--brand-green); border-radius:6px; }
 table[id$="_OCCalendar"] > tbody > tr:first-child > td,
 table#OCCalendar > tbody > tr:first-child > td,
