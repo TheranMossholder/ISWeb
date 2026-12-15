@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { inflateRawSync, deflateRawSync } from 'node:zlib';
 import { redesignOnCall } from './oncall-redesign.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url));
-export async function buildRelease(input, version='v0.15') {
+export async function buildRelease(input, version='v0.16') {
 if(!/^v\d+\.\d+$/.test(version))throw Error('Version must use v0.03 format');
 const archiveName='ISWeb-Branding-Public-'+version+'.zip';
 if (!input) throw Error('Usage: node build-release.mjs path/to/ISWeb_Upgrade.zip');
@@ -75,6 +75,7 @@ const redesigned=redesignOnCall(onCall,version);
 if(ids(redesigned)!==ids(onCallOriginal))throw Error('Redesign changed server control IDs');
 add('OnCall.aspx',redesigned);
 add('OnCallEnhancements.js',await fs.readFile(path.join(root,'OnCallEnhancements.js')));
+add('OnCallReports.js',await fs.readFile(path.join(root,'OnCallReports.js')));
 for(const entry of entries) if(/\.(aspx|master|htm|html)$/i.test(entry[0])) entry[1]=Buffer.from(entry[1].toString().replaceAll('href="StyleSheet.css"','href="StyleSheet.css?brand='+version+'"').replaceAll('href="BrandOverrides.css"','href="BrandOverrides.css?brand='+version+'"'));
 const css=(await fs.readFile(path.join(root,'BrandOverrides.css'),'utf8'))+'\n'+(await fs.readFile(path.join(root,'OnCallRedesign.css'),'utf8'));
 add('BrandOverrides.css',css);
