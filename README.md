@@ -4,9 +4,9 @@ Shared plum and green styling with all seven answering service brands. This repo
 
 Build with Node.js 18 or newer:
 
-    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.10
+    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.11
 
-The resulting `release/ISWeb-Branding-Public-v0.10.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+The resulting `release/ISWeb-Branding-Public-v0.11.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
 
 v0.10 verifies that the old IS Web application wording is absent from logout pages and adds a release marker and cache-control metadata to their HTML. Replace both Logout.htm and Logout.html, as well as SessionEnd.htm and LogOff.aspx, in the active Public directory. If older wording persists, inspect the served page source for “Branding release v0.10” to check whether the updated file is being served. Server/proxy cache headers can override HTML cache hints.
 
@@ -37,3 +37,5 @@ Replace OnCall.aspx, OnCallEnhancements.js, both stylesheets, and the remaining 
 Layout keeps the original separate Start, End, Shift, Role columns and the existing contact picker, rather than changing data bindings to reproduce the static mockup exactly. Empty contact labels are displayed as Not assigned. Only existing coverage colors are remapped; the preview sample totals are not added.
 
 Release v0.10 fixes On Call calendar cell sizing and dark day-link colors on pale coverage backgrounds. Assignment instructions now use an explicit white popup with dark text, positioned above other content and initialized after AJAX updates. Escape dismisses the popup. Test both the calendar and hover instructions against the live server.
+
+v0.11 fixes toolbar hover/focus contrast: purple background with white text, matching the selected List button. Instruction popups remain white with dark text.
