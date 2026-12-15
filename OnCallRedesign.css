@@ -22,9 +22,12 @@
 .brand-oncall table[id$="gridList"]{border-collapse:collapse}
 .brand-oncall table[id$="gridList"] th{padding:12px 16px;background:#faf8fa;color:#746873;border:0;border-bottom:1px solid #e6dfe5;position:sticky;top:0;z-index:1;font-size:12px}
 .brand-oncall table[id$="gridList"] td{padding:14px 16px;border:0;border-bottom:1px solid #eee8ed;vertical-align:middle}
+.brand-oncall table[id$="gridList"] tr.brand-assigned>td{background:#fff!important;color:#352431!important}
+.brand-oncall table[id$="gridList"] tr.brand-assigned:hover>td{background:#f6f1f5!important}
 .brand-oncall table[id$="gridList"] .brand-unassigned>td{background:#fae4e6!important;color:#9b3442!important}
 .brand-oncall table[id$="gridList"] .brand-unassigned>td:first-child{box-shadow:inset 4px 0 #9b3442}
 .brand-oncall table[id$="gridList"] tr.gridRowSelected>td{background:#4c2842!important;color:#fff!important}
+.brand-oncall table[id$="gridList"] tr.gridRowSelected:hover>td{background:#4c2842!important;color:#fff!important}
 .brand-oncall table[id$="gridList"] tr.gridRowSelected>td *{color:#fff!important}
 .brand-oncall table[id$="gridList"] tr.gridRowSelected>td:first-child{box-shadow:inset 4px 0 #59ac04}
 .brand-oncall .brand-coverage-full{background:#e4f3df!important;border-color:#e4f3df!important;color:#31662a!important}
