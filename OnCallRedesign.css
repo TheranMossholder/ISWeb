@@ -8,6 +8,9 @@
 .brand-oncall .toolstrip>ul>li{float:none;display:block;padding:0}
 .brand-oncall .toolstrip>ul>li>a{display:inline-block;padding:8px 10px;border-radius:6px;color:#4c2842}
 .brand-oncall .toolstrip>ul>li>a.selected{background:#4c2842;color:white}
+.brand-oncall .toolstrip>ul>li>a:hover,
+.brand-oncall .toolstrip>ul>li>a:focus,
+.brand-oncall .toolstrip>ul>li>a.selected:hover{background:#4c2842!important;color:#fff!important}
 .brand-oncall .toolstrip li ul{top:100%;min-width:140px;background:#fff;border:1px solid #e6dfe5;border-radius:6px;z-index:30}
 .brand-oncall .toolstrip li:focus-within ul{display:block}
 .brand-oncall .brand-oncall-banner{padding:14px 20px!important;max-height:none!important;margin-bottom:20px!important}
