@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync, deflateRawSync } from 'node:zlib';
 const root = path.dirname(fileURLToPath(import.meta.url));
-export async function buildRelease(input, version='v0.03') {
+export async function buildRelease(input, version='v0.04') {
 if(!/^v\d+\.\d+$/.test(version))throw Error('Version must use v0.03 format');
 const archiveName='ISWeb-Branding-Public-'+version+'.zip';
 if (!input) throw Error('Usage: node build-release.mjs path/to/ISWeb_Upgrade.zip');
@@ -53,6 +53,20 @@ for(const name of ['Default.aspx','Login.aspx','UserMain.Master','LogOff.aspx','
   add(name,result);
   if(name==='Logout.htm') add('Logout.html',result);
 }
+// Set the actual Web Forms style properties as well as CSS. This avoids
+// depending on generated client IDs or the browser's cached stylesheet.
+const onCallOriginal=get('OnCall.aspx');
+let bannerCount=0, monthCount=0;
+const onCall=onCallOriginal.replace(/<asp:Panel\b[^>]*\bID="pnlComment"[^>]*>/gi, tag=>{
+  bannerCount++;
+  return tag.replace('BackColor="#84BED6"','BackColor="#4c2842"').replace('CssClass="allBorder"','CssClass="allBorder brand-oncall-banner"');
+}).replace('<TitleStyle BackColor="#4985A9" ForeColor="#FFFFFF" />',()=>{
+  monthCount++;
+  return '<TitleStyle BackColor="#4c2842" ForeColor="#FFFFFF" CssClass="brand-oncall-month" />';
+});
+if(bannerCount!==1||monthCount!==1||ids(onCall)!==ids(onCallOriginal))throw Error('Unexpected OnCall template; branding not applied');
+add('OnCall.aspx',onCall);
+for(const entry of entries) if(/\.(aspx|master|htm|html)$/i.test(entry[0])) entry[1]=Buffer.from(entry[1].toString().replaceAll('href="StyleSheet.css"','href="StyleSheet.css?brand='+version+'"').replaceAll('href="BrandOverrides.css"','href="BrandOverrides.css?brand='+version+'"'));
 const css=await fs.readFile(path.join(root,'BrandOverrides.css'),'utf8');
 add('BrandOverrides.css',css);
 // Shared styles reach standalone pages that also use the original stylesheet.
