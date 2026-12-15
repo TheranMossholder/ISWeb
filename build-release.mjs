@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync, deflateRawSync } from 'node:zlib';
 const root = path.dirname(fileURLToPath(import.meta.url));
-export async function buildRelease(input, version='v0.20') {
+export async function buildRelease(input, version='v0.21') {
 const {redesignOnCall}=await import(new URL('./oncall-redesign.mjs?release='+version,import.meta.url).href);
 if(!/^v\d+\.\d+$/.test(version))throw Error('Version must use v0.03 format');
 const archiveName='ISWeb-Branding-Public-'+version+'.zip';
