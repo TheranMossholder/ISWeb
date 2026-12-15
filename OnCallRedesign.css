@@ -4,6 +4,10 @@
 .brand-oncall .toolstrip::before{content:attr(data-group);display:block;font-size:10px;font-weight:bold;letter-spacing:1px;color:#746873;margin-bottom:8px}
 .brand-oncall .toolstrip[data-group="SHIFT"]{display:none!important}
 .brand-oncall .brand-hide-override-comment{display:none!important}
+.brand-oncall div[id$="pnlFilter"]{width:380px!important;max-width:calc(100vw - 32px);box-sizing:border-box;z-index:100!important}
+.brand-oncall div[id$="pnlFilter"]>div:last-child{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px!important}
+.brand-oncall div[id$="pnlFilter"] input[type=submit]{margin:0!important;padding:10px 16px;min-width:135px;box-sizing:border-box}
+.brand-oncall div[id$="pnlFilter"] .allBorder{margin:10px 14px!important}
 .brand-oncall li[id$="liMessage"],.brand-oncall li[id$="liSearch"],.brand-oncall li[id$="liComment"]{display:none!important}
 .brand-oncall .toolstrip>ul{display:flex;flex-wrap:wrap;gap:4px}
 .brand-oncall .toolstrip>ul>li{float:none;display:block;padding:0}
