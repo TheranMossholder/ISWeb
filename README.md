@@ -4,11 +4,11 @@ Shared plum and green styling with all seven answering service brands. This repo
 
 Build with Node.js 18 or newer:
 
-    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.08
+    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.09
 
-The resulting `release/ISWeb-Branding-Public-v0.08.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+The resulting `release/ISWeb-Branding-Public-v0.09.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
 
-v0.08 verifies that the old IS Web application wording is absent from logout pages and adds a release marker and cache-control metadata to their HTML. Replace both Logout.htm and Logout.html, as well as SessionEnd.htm and LogOff.aspx, in the active Public directory. If older wording persists, inspect the served page source for “Branding release v0.08” to check whether the updated file is being served. Server/proxy cache headers can override HTML cache hints.
+v0.09 verifies that the old IS Web application wording is absent from logout pages and adds a release marker and cache-control metadata to their HTML. Replace both Logout.htm and Logout.html, as well as SessionEnd.htm and LogOff.aspx, in the active Public directory. If older wording persists, inspect the served page source for “Branding release v0.09” to check whether the updated file is being served. Server/proxy cache headers can override HTML cache hints.
 
 v0.06 makes SessionEnd.htm identical to Logout.htm, including all seven logos, the logged-out message, and the three-second redirect. Back up and replace SessionEnd.htm when installing; restore it from backup when rolling back.
 
@@ -26,4 +26,12 @@ Rollback by restoring Default.aspx, Login.aspx, UserMain.Master, LogOff.aspx, Lo
 
 Brand palette: #4c2842, #59ac04, #427b06. DM Sans is requested with Segoe UI/Arial fallbacks; no external font service is required.
 
-Logout and session-ended redirects and Continue links use https://custlogin.newtownanswering.com/ in v0.08. The delay remains three seconds.
+Logout and session-ended redirects and Continue links use https://custlogin.newtownanswering.com/ in v0.09. The delay remains three seconds.
+
+## On Call test release v0.09
+
+Grouped toolbars, Shift Assignments heading, hidden Shift creation/editing actions, hidden Message/Search/Comment actions, hidden Call Order and Comment columns, light red unassigned rows, purple selected rows, matching calendar legend, and Assign/Override/Unassign hover instructions. Original control IDs, data bindings, handlers, and column positions remain intact. Hidden features are interface changes, not server permission changes.
+
+Replace OnCall.aspx, OnCallEnhancements.js, both stylesheets, and the remaining matching overlay files. Back up OnCall.aspx first. Test calendar selection, shift selection, contact search/selection, Assign, Override start/end validation, Save, Unassign, all views, schedule switching, and partial page updates. Test assigned/unassigned coloring against your live data; compiled controls can render differently from the sample preview.
+
+Layout keeps the original separate Start, End, Shift, Role columns and the existing contact picker, rather than changing data bindings to reproduce the static mockup exactly. Empty contact labels are displayed as Not assigned. Only existing coverage colors are remapped; the preview sample totals are not added.
