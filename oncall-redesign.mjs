@@ -6,7 +6,7 @@ export function redesignOnCall(source, version) {
   result=result.replace(/<div class="toolstrip(?: rightBorder)?">/g,m=>m.slice(0,-1)+' data-group="'+labels[index++]+'">');
   if(index!==5)throw Error('Unexpected On Call toolbar groups');
   result=result.replace('>Filter</asp:HyperLink>','>Role Filter</asp:HyperLink>').replace('>SpreadSheet</asp:LinkButton>','>Reports</asp:LinkButton>').replace('>By Resource</asp:LinkButton>','>By Contact</asp:LinkButton>');
-  result=result.replace('<li runat="server" id="liByResource">','<li><a href="#" data-brand-by-role="true">By Role (selected day)</a></li><li runat="server" id="liByResource">');
+  result=result.replace('<li runat="server" id="liByResource">','<li><a href="#" data-brand-by-role="true">By Role</a></li><li runat="server" id="liByResource">');
   result=result.replace('</asp:Content>','<script src="OnCallReports.js?brand='+version+'" type="text/javascript"></script></asp:Content>');
   const tips={lnkBtnAssign:'1. Select a Day on the calendar\n2. Select a Shift under Shift Assignments\n3. Select a Contact\n4. Click Assign',lnkBtnOverride:'Override is used to cover a portion of a shift.\n\n1. Select a shift - Shift Assignments\n2. Click Override\n3. Enter the Start Date/Time (Must be after the start of the shift)\n4. Enter the End Date/Time (Must be before the end of the shift)\n5. Select Contact\n6. Click Save',lnkBtnUnassign:'1. Select a shift - Shift Assignments\n2. Click Unassign'};
   for(const [id,tip] of Object.entries(tips)) result=result.replace(new RegExp('<asp:LinkButton\\b[^>]*ID="'+id+'"[^>]*>'),m=>m.slice(0,-1)+' ToolTip="'+tip.replaceAll('\n','&#10;')+'">');
