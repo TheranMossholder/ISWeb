@@ -1,7 +1,9 @@
 (function(){
     'use strict';
     var roleMode=false;
+    var contactMode=false;
     try{roleMode=sessionStorage.getItem('brandRoleReport')==='yes';}catch(ignore){}
+    try{contactMode=sessionStorage.getItem('brandContactReport')==='yes';}catch(ignore){}
     function visible(el){return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length);}
     function setup(){
         var root=document.querySelector('.brand-oncall');if(!root)return;
@@ -14,6 +16,25 @@
         if(!target)return;
         var bar=document.createElement('div');bar.id='brand-report-controls';bar.className='brand-report-controls';
         var select=null;
+        if(target===sheet && contactMode){
+            var contactTable=Array.prototype.find.call(sheet.querySelectorAll('table'),function(t){return visible(t)&&t.rows.length&&t.rows[0].cells.length>1;});
+            if(contactTable){
+                var contactLabel=document.createElement('label');contactLabel.textContent='By Contact: ';
+                var contactSelect=document.createElement('select');contactSelect.setAttribute('aria-label','Select report contact');contactSelect.add(new Option('All contacts',''));
+                Array.prototype.forEach.call(contactTable.rows[0].cells,function(cell,index){if(index){var name=cell.textContent.trim();if(name)contactSelect.add(new Option(name,String(index)));}});
+                function filterContact(){
+                    var column=contactSelect.value?Number(contactSelect.value):-1;
+                    Array.prototype.forEach.call(contactTable.rows,function(row,index){
+                        Array.prototype.forEach.call(row.cells,function(cell,col){cell.style.display=column<0||col===0||col===column?'':'none';});
+                        row.hidden=!!index&&column>=0&&(!row.cells[column]||!row.cells[column].textContent.replace(/\u00a0/g,' ').trim());
+                    });
+                    try{sessionStorage.setItem('brandReportContact',contactSelect.value?contactSelect.options[contactSelect.selectedIndex].text:'');}catch(ignore){}
+                }
+                contactSelect.addEventListener('change',filterContact);
+                try{var saved=sessionStorage.getItem('brandReportContact');Array.prototype.forEach.call(contactSelect.options,function(option){if(saved&&option.text===saved)contactSelect.value=option.value;});}catch(ignore){}
+                filterContact();contactLabel.appendChild(contactSelect);bar.appendChild(contactLabel);select=contactSelect;
+            }
+        }
         if(roleMode && target!==sheet){
             var periodLabel=document.createElement('label');periodLabel.textContent='Period: ';
             var periodSelect=document.createElement('select');periodSelect.setAttribute('aria-label','Role report period');
@@ -40,7 +61,7 @@
             if(!options.length&&target!==grid){select.disabled=true;select.options[0].text='Use Role Filter to select a role';}
             label.appendChild(select);bar.appendChild(label);
         }
-        function currentTable(){return target===grid?grid:Array.prototype.find.call(target.querySelectorAll('table'),visible);}
+        function currentTable(){return target===grid?grid:contactMode&&contactTable?contactTable:Array.prototype.find.call(target.querySelectorAll('table'),visible);}
         function snapshot(){
             var table=currentTable();if(!table)return null;
             var copy=table.cloneNode(true);
@@ -60,13 +81,17 @@
             var table=snapshot();if(!table)return;
             var frame=document.createElement('iframe');frame.style.cssText='position:fixed;width:1px;height:1px;left:-10000px;';frame.title='On Call report print view';document.body.appendChild(frame);
             var doc=frame.contentDocument;doc.open();doc.write('<!doctype html><html><head><title>On Call report</title><style>@page{size:landscape;margin:12mm}body{font:11px Arial;color:#352431}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px;color:#352431!important;background:white!important}h1{font-size:18px}</style></head><body><h1>Client Messaging and On Call Portal</h1></body></html>');doc.close();
-            var note=doc.createElement('p');note.textContent=(select&&select.value?'Role: '+select.value+'. ':'')+'Export of the currently loaded '+(roleMode?period.toLowerCase()+' report.':'report.');doc.body.appendChild(note);doc.body.appendChild(doc.importNode(table,true));
+            var note=doc.createElement('p');note.textContent=(select&&select.value?(contactMode&&target===sheet?'Contact: '+select.options[select.selectedIndex].text:'Role: '+select.value)+'. ':'')+'Export of the currently loaded '+(roleMode&&target!==sheet?period.toLowerCase()+' report.':'report.');doc.body.appendChild(note);doc.body.appendChild(doc.importNode(table,true));
             frame.contentWindow.addEventListener('afterprint',function(){frame.remove();},{once:true});frame.contentWindow.focus();frame.contentWindow.print();
         });
         var note=document.createElement('small');note.textContent='Exports include only the displayed, loaded data.';bar.appendChild(note);
         if(target===grid)target.parentElement.insertBefore(bar,target);else target.insertBefore(bar,target.firstChild);
     }
-    document.addEventListener('click',function(e){var link=e.target.closest('[data-brand-by-role]');if(!link)return;e.preventDefault();roleMode=true;try{sessionStorage.setItem('brandRoleReport','yes');}catch(ignore){}var list=document.querySelector('.brand-oncall [id$="lnkBtnList"]');if(list)list.click();else setup();});
+    document.addEventListener('click',function(e){
+        var menu=e.target.closest('a');if(menu&&/lnkBtnByResource$/.test(menu.id)){contactMode=true;try{sessionStorage.setItem('brandContactReport','yes');}catch(ignore){}}
+        if(menu&&/lnkBtnByShift$/.test(menu.id)){contactMode=false;try{sessionStorage.removeItem('brandContactReport');}catch(ignore){}}
+        var link=e.target.closest('[data-brand-by-role]');if(!link)return;e.preventDefault();roleMode=true;contactMode=false;try{sessionStorage.setItem('brandRoleReport','yes');sessionStorage.removeItem('brandContactReport');}catch(ignore){}var list=document.querySelector('.brand-oncall [id$="lnkBtnList"]');if(list)list.click();else setup();
+    });
     if(window.Sys&&Sys.Application)Sys.Application.add_load(setup);
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 }());
