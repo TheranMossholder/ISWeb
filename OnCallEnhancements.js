@@ -99,6 +99,15 @@
             if(['rgb(128,255,128)','rgb(0,255,0)','rgb(144,238,144)'].indexOf(bg)>=0)el.classList.add('brand-month-assigned');
             if(bg==='rgb(73,133,169)')el.classList.add('brand-month-selected');
         });
+        // Legacy month entries have fixed heights designed for single-line text.
+        // Only decorate the outer colored entry; nested cells must not become cards.
+        if(month)month.querySelectorAll('.brand-month-assigned,.brand-month-selected').forEach(function(el){
+            var parent=el.parentElement.closest('.brand-month-assigned,.brand-month-selected');
+            if(parent){el.classList.remove('brand-month-assigned','brand-month-selected');el.style.setProperty('background','transparent','important');}
+            el.style.setProperty('height','auto','important');
+            el.style.setProperty('max-height','none','important');
+            el.style.setProperty('overflow','visible','important');
+        });
     }
     if(window.Sys && Sys.Application)Sys.Application.add_load(enhance);
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
