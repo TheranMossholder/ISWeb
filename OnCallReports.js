@@ -1,8 +1,7 @@
 (function(){
     'use strict';
-    var roleMode=false;
+    var roleMode=true;
     var contactMode=false;
-    try{roleMode=sessionStorage.getItem('brandRoleReport')==='yes';}catch(ignore){}
     try{contactMode=sessionStorage.getItem('brandContactReport')==='yes';}catch(ignore){}
     function visible(el){return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length);}
     function setup(){
