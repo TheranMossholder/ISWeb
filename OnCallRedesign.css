@@ -29,4 +29,15 @@
 .brand-oncall .brand-coverage-none{background:#fae4e6!important;border-color:#fae4e6!important;color:#9b3442!important}
 .brand-oncall .oncallLeft .allBorder{border-color:#e6dfe5;border-radius:8px;background:#fff}
 .brand-oncall a:focus-visible{outline:3px solid #59ac04;outline-offset:2px}
+.brand-oncall table[id$="OCCalendar"]{width:100%!important;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:12px;background:#fff}
+.brand-oncall table[id$="OCCalendar"]>tbody>tr>th,.brand-oncall table[id$="OCCalendar"]>tbody>tr>td{padding:4px 0;text-align:center;white-space:normal;vertical-align:middle}
+.brand-oncall table[id$="OCCalendar"]>tbody>tr>td[colspan]{padding:0}
+.brand-oncall table[id$="OCCalendar"] .brand-oncall-month table{width:100%;table-layout:auto;border-spacing:0}
+.brand-oncall table[id$="OCCalendar"] .brand-oncall-month td{padding:7px 3px;white-space:nowrap;font-size:12px}
+.brand-oncall table[id$="OCCalendar"] td.brand-coverage-full a{color:#31662a!important;background:transparent!important}
+.brand-oncall table[id$="OCCalendar"] td.brand-coverage-partial a{color:#835205!important;background:transparent!important}
+.brand-oncall table[id$="OCCalendar"] td.brand-coverage-none a{color:#9b3442!important;background:transparent!important}
+.brand-oncall table[id$="OCCalendar"] td a{display:inline-block;min-width:20px;padding:3px 0;font-size:12px}
+.brand-oncall-tooltip{position:fixed!important;z-index:2147483000!important;box-sizing:border-box!important;width:330px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;padding:16px 18px!important;border:1px solid #cbbbc6!important;border-radius:8px!important;background:#fff!important;color:#352431!important;box-shadow:0 8px 26px #35243130;font:13px/1.65 'Segoe UI',Arial,sans-serif!important;white-space:pre-line!important;text-align:left!important;pointer-events:auto}
+.brand-oncall-tooltip[hidden]{display:none!important}
 @media print{.brand-oncall-tools{display:none!important}.brand-oncall div[id$="pnlListView"]{max-height:none;overflow:visible!important}}
