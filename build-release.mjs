@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync, deflateRawSync } from 'node:zlib';
 const root = path.dirname(fileURLToPath(import.meta.url));
-export async function buildRelease(input, version='v0.04') {
+export async function buildRelease(input, version='v0.05') {
 if(!/^v\d+\.\d+$/.test(version))throw Error('Version must use v0.03 format');
 const archiveName='ISWeb-Branding-Public-'+version+'.zip';
 if (!input) throw Error('Usage: node build-release.mjs path/to/ISWeb_Upgrade.zip');
@@ -42,6 +42,7 @@ for(const name of ['Default.aspx','Login.aspx','UserMain.Master','LogOff.aspx','
   result=result.replace(/<title>[^<]*<\/title>/,'<title>'+portalTitle+'</title>');
   if(name==='Default.aspx'||name==='Login.aspx') result=result.replace('<body','<body class="brand-login"').replace('<br />\r\n                    <table','<h2>Welcome back</h2><p>Sign in to access your account.</p>\r\n                    <table');
   if(name==='LogOff.aspx'||name==='Logout.htm') {
+    result=result.replaceAll('IS Web application',portalTitle);
     result=result.replace('</head>','<meta http-equiv="refresh" content="3;url='+logoutDestination+'" />\r\n</head>')
       .replace('<body>','<body class="brand-login">')
       .replace(/To Login(?: again)? <a href="default.aspx">Click here<\/a>/,'Redirecting in 3 seconds. <a href="'+logoutDestination+'">Continue to the portal</a>');
