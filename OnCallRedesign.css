@@ -3,6 +3,10 @@
 .brand-oncall .toolstrip{float:none;height:auto;margin:0;padding-right:18px;border-color:#e6dfe5}
 .brand-oncall .toolstrip::before{content:attr(data-group);display:block;font-size:10px;font-weight:bold;letter-spacing:1px;color:#746873;margin-bottom:8px}
 .brand-oncall .toolstrip[data-group="SHIFT"]{display:none!important}
+.brand-oncall li.brand-native-schedules>a,.brand-oncall li.brand-native-schedules>img,.brand-oncall li.brand-native-schedules>ul{display:none!important}
+.brand-oncall .brand-schedule-select{min-width:170px;max-width:300px;padding:8px 32px 8px 10px;margin:0;border:1px solid #cbbbc6;border-radius:6px;color:#4c2842;background:#fff;font-size:14px}
+.brand-oncall li.brand-native-reports>a,.brand-oncall li.brand-native-reports>img,.brand-oncall li.brand-native-reports>ul{display:none!important}
+.brand-oncall .brand-report-select{min-width:170px;max-width:250px;padding:8px 32px 8px 10px;margin:0;border:1px solid #cbbbc6;border-radius:6px;color:#4c2842;background:#fff;font-size:14px}
 .brand-oncall .brand-hide-override-comment{display:none!important}
 .brand-report-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px;background:#f4eff3;border-bottom:1px solid #e6dfe5}
 .brand-report-controls label{font-weight:600;color:#4c2842}.brand-report-controls select{margin-left:8px;max-width:330px}
