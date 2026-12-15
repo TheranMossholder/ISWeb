@@ -8,5 +8,7 @@ export function redesignOnCall(source, version) {
   const tips={lnkBtnAssign:'1. Select a Day on the calendar\n2. Select a Shift under Shift Assignments\n3. Select a Contact\n4. Click Assign',lnkBtnOverride:'Override is used to cover a portion of a shift.\n\n1. Select a shift - Shift Assignments\n2. Click Override\n3. Enter the Start Date/Time (Must be after the start of the shift)\n4. Enter the End Date/Time (Must be before the end of the shift)\n5. Select Contact\n6. Click Save',lnkBtnUnassign:'1. Select a shift - Shift Assignments\n2. Click Unassign'};
   for(const [id,tip] of Object.entries(tips)) result=result.replace(new RegExp('<asp:LinkButton\\b[^>]*ID="'+id+'"[^>]*>'),m=>m.slice(0,-1)+' ToolTip="'+tip.replaceAll('\n','&#10;')+'">');
   result=result.replace('<asp:Panel ID="pnlListView"','<h2 class="brand-assignment-title">Shift Assignments</h2><asp:Panel ID="pnlListView"');
+  result=result.replace(/<div><span>Comment:<\/span>(\s*<uc5:ComboBox ID="cboOverrideComment"[^>]*\/>)/,'<div class="brand-hide-override-comment"><span>Comment:</span>$1');
+  if(!result.includes('brand-hide-override-comment'))throw Error('Override comment field not found');
   return result;
 }
