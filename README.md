@@ -4,9 +4,9 @@ Shared plum and green styling with all seven answering service brands. This repo
 
 Build with Node.js 18 or newer:
 
-    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.15
+    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.16
 
-The resulting `release/ISWeb-Branding-Public-v0.15.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+The resulting `release/ISWeb-Branding-Public-v0.16.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
 
 v0.10 verifies that the old IS Web application wording is absent from logout pages and adds a release marker and cache-control metadata to their HTML. Replace both Logout.htm and Logout.html, as well as SessionEnd.htm and LogOff.aspx, in the active Public directory. If older wording persists, inspect the served page source for “Branding release v0.10” to check whether the updated file is being served. Server/proxy cache headers can override HTML cache hints.
 
@@ -47,3 +47,5 @@ v0.13 adds radio selectors before the Start value on selectable assignment rows,
 v0.14 hides the Override Comment label and control while preserving its server ID and binding. Calendar coverage mapping now reads computed cell and date-link backgrounds, including legacy bgcolor attributes, to match the pale legend colors. Orange means partial coverage; light red means no coverage. Test the previously bright-orange date and Override Save.
 
 v0.15 widens the On Call Filter popup to 380px and places Apply Filter/Clear Filter side by side with a 12px gap. Its stacking order is raised above sticky assignment headings. No filtering logic changed.
+
+v0.16 renames Filter to Role Filter, SpreadSheet to Reports, and By Resource to By Contact. Adds By Role (selected day), a second role dropdown over the loaded daily assignment rows, and CSV download / Print-Save as PDF for the visible loaded table. By Role switches to List; it does not query a full month or load additional data. Excel output is CSV, not XLSX. PDF uses the browser print dialog. No external export service is used. Test reports with real data; spreadsheet merged cells may not retain layout in CSV. Add OnCallReports.js on installation.
