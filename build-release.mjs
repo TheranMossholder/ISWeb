@@ -3,7 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync, deflateRawSync } from 'node:zlib';
 const root = path.dirname(fileURLToPath(import.meta.url));
-export async function buildRelease(input) {
+export async function buildRelease(input, version='v0.03') {
+if(!/^v\d+\.\d+$/.test(version))throw Error('Version must use v0.03 format');
+const archiveName='ISWeb-Branding-Public-'+version+'.zip';
 if (!input) throw Error('Usage: node build-release.mjs path/to/ISWeb_Upgrade.zip');
 const zip = await fs.readFile(input);
 const files = new Map();
@@ -67,9 +69,9 @@ for(const [name,data] of entries){
 }
 const directory=Buffer.concat(central), footer=Buffer.alloc(22);footer.writeUInt32LE(0x06054b50);footer.writeUInt16LE(entries.length,8);footer.writeUInt16LE(entries.length,10);footer.writeUInt32LE(directory.length,12);footer.writeUInt32LE(offset,16);
 await fs.mkdir(path.join(root,'release'),{recursive:true});
-await fs.writeFile(path.join(root,'release','ISWeb-Branding-Public.zip'),Buffer.concat([...local,directory,footer]));
+await fs.writeFile(path.join(root,'release',archiveName),Buffer.concat([...local,directory,footer]));
 for(const [name,data] of entries){const dest=path.join(root,'release','Public',name);await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,data);}
 console.log('Built overlay ZIP: '+entries.length+' files; seven logos; original server control IDs preserved.');
-return {files:entries.length, zip:path.join(root,'release','ISWeb-Branding-Public.zip')};
+return {files:entries.length, zip:path.join(root,'release',archiveName)};
 }
-if (typeof process !== 'undefined' && process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await buildRelease(process.argv[2]);
+if (typeof process !== 'undefined' && process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await buildRelease(process.argv[2],process.argv[3]);
