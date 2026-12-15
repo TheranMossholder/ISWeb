@@ -47,6 +47,7 @@
                     var text=row.cells[contact].textContent.replace(/\u00a0/g,' ').trim();
                     var unassigned=!text || /^(not assigned|unassigned)$/i.test(text);
                     row.classList.toggle('brand-unassigned',unassigned);
+                    row.classList.toggle('brand-assigned',!unassigned);
                     if(unassigned && !text){
                         var label=row.cells[contact].querySelector('span');
                         if(label)label.textContent='Not assigned';
