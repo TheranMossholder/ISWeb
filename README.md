@@ -4,9 +4,11 @@ Shared plum and green styling with all seven answering service brands. This repo
 
 Build with Node.js 18 or newer:
 
-    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.04
+    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.05
 
-The resulting `release/ISWeb-Branding-Public-v0.04.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+The resulting `release/ISWeb-Branding-Public-v0.05.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+
+v0.05 replaces “IS Web application” with “Client Messaging and On Call Portal” in the logout and inactivity logout messages. The three-second redirect remains unchanged.
 
 v0.04 directly changes the OnCall.aspx schedule banner and calendar title BackColor properties to plum and adds explicit CSS classes. It also versions stylesheet URLs to avoid cached styles. This corrects the v0.03 CSS-only change, which did not appear in the deployed screenshot. Calendar day colors and scheduling behavior are unchanged. Be sure to replace OnCall.aspx along with the other matching files, and include OnCall.aspx in your rollback backup.
 
