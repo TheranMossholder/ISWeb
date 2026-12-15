@@ -4,9 +4,9 @@ Shared plum and green styling with all seven answering service brands. This repo
 
 Build with Node.js 18 or newer:
 
-    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.18
+    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.19
 
-The resulting `release/ISWeb-Branding-Public-v0.18.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+The resulting `release/ISWeb-Branding-Public-v0.19.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
 
 v0.10 verifies that the old IS Web application wording is absent from logout pages and adds a release marker and cache-control metadata to their HTML. Replace both Logout.htm and Logout.html, as well as SessionEnd.htm and LogOff.aspx, in the active Public directory. If older wording persists, inspect the served page source for “Branding release v0.10” to check whether the updated file is being served. Server/proxy cache headers can override HTML cache hints.
 
@@ -53,3 +53,5 @@ v0.16 renames Filter to Role Filter, SpreadSheet to Reports, and By Resource to 
 v0.17 adds Day/Week/Month selection to By Role. Period changes invoke existing List/Week/Month actions; role choices use the existing server Role Filter checkboxes and Apply/Clear actions when available. Date context follows the existing calendar and view navigation. Exports use the loaded table for the current period, not unloaded dates. Test that the chosen role remains filtered after every period change. Week/month controls are compiled Amtelco controls and require live verification of table output and export completeness.
 
 v0.18 cleans up the native month view with consistent weekday headings, wrapped shift text, spacing, pale assigned blocks, and purple selected blocks. Reports > By Contact now offers a contact dropdown over the loaded monthly contact matrix. Choosing a contact hides other contact columns and dates without shifts for that contact; All contacts restores the matrix. The selection is remembered across report reloads. Exports follow the filtered table. Test month view at normal zoom, selecting shifts, contact changes, month changes, and CSV/PDF output; compiled month markup needs live layout verification.
+
+v0.19 removes nested month card decorations and fixed entry heights and increases the month grid minimum width to 1400px, using horizontal scrolling rather than squeezing long shift descriptions. By Contact actual start/end times are not added: the current report output shown contains shift names only. Need the live report HTML (including tooltips/data attributes) or a supported data source with actual assignment times; do not derive them from shift names.
