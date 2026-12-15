@@ -1,0 +1,64 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { inflateRawSync, deflateRawSync } from 'node:zlib';
+const root = path.dirname(fileURLToPath(import.meta.url));
+export async function buildRelease(input) {
+if (!input) throw Error('Usage: node build-release.mjs path/to/ISWeb_Upgrade.zip');
+const zip = await fs.readFile(input);
+const files = new Map();
+let end = zip.length - 22;
+while (end >= Math.max(0, zip.length - 65557) && zip.readUInt32LE(end) !== 0x06054b50) end--;
+if (end < 0) throw Error('ZIP directory missing');
+let pos = zip.readUInt32LE(end + 16);
+for (let i=0; i<zip.readUInt16LE(end+10); i++) {
+  if (zip.readUInt32LE(pos)!==0x02014b50) throw Error('Invalid ZIP directory');
+  const method=zip.readUInt16LE(pos+10), size=zip.readUInt32LE(pos+20);
+  const nl=zip.readUInt16LE(pos+28), el=zip.readUInt16LE(pos+30), cl=zip.readUInt16LE(pos+32);
+  const name=zip.subarray(pos+46,pos+46+nl).toString(), offset=zip.readUInt32LE(pos+42);
+  if (/\.(aspx|master|css)$/i.test(name)) {
+    const start=offset+30+zip.readUInt16LE(offset+26)+zip.readUInt16LE(offset+28);
+    const bytes=zip.subarray(start,start+size);
+    files.set(name, method===0?bytes:method===8?inflateRawSync(bytes):Buffer.alloc(0));
+  }
+  pos+=46+nl+el+cl;
+}
+const get = name => { const b=files.get('ISWeb_Upgrade/'+name); if(!b?.length)throw Error('Missing source '+name); return b.toString(); };
+const brands=JSON.parse(await fs.readFile(path.join(root,'brands.json'),'utf8'));
+if(brands.length!==7)throw Error('Expected seven brands');
+const strip='<div class="brand-family" aria-label="Our answering service brands">'+brands.map(b=>'<div class="brand-mark"><img src="Images/Brands/'+b.file+'" alt="'+b.name+'" /></div>').join('')+'</div>';
+const entries=[];
+const add=(name,data)=>entries.push([name,Buffer.isBuffer(data)?data:Buffer.from(data)]);
+const ids=s=>[...s.matchAll(/\bID="([^"]+)"/g)].map(m=>m[1]).join('|');
+for(const name of ['Default.aspx','Login.aspx','UserMain.Master']) {
+  const original=get(name);
+  let result=original.replace('<link href="StyleSheet.css" rel="stylesheet" type="text/css" />','<link href="StyleSheet.css" rel="stylesheet" type="text/css" /><link href="BrandOverrides.css" rel="stylesheet" type="text/css" />')
+    .replace('<h1>Intelligent Series</h1>',strip+'<h1>IS Web <span class="portal-label">Client portal</span></h1>')
+    .replace('ID="Image3"','ID="Image3" CssClass="legacy-brand-logo"');
+  if(name!=='UserMain.Master') result=result.replace('<body','<body class="brand-login"').replace('<br />\r\n                    <table','<h2>Welcome back</h2><p>Sign in to access your account.</p>\r\n                    <table');
+  if(ids(original)!==ids(result))throw Error('Server controls changed');
+  if((result.match(/class="brand-mark"/g)||[]).length!==7||!result.includes('href="BrandOverrides.css"'))throw Error('Branding missing');
+  add(name,result);
+}
+const css=await fs.readFile(path.join(root,'BrandOverrides.css'),'utf8');
+add('BrandOverrides.css',css);
+// Shared styles reach standalone pages that also use the original stylesheet.
+add('StyleSheet.css',get('StyleSheet.css')+'\r\n/* IS Web universal branding */\r\n'+css);
+for(const brand of brands)add('Images/Brands/'+brand.file,await fs.readFile(path.join(root,'assets',brand.file)));
+const table=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+const crc=b=>{let c=0xffffffff;for(const n of b)c=table[(c^n)&255]^(c>>>8);return(c^0xffffffff)>>>0;};
+const local=[],central=[];let offset=0;
+for(const [name,data] of entries){
+ const n=Buffer.from(name), packed=deflateRawSync(data), checksum=crc(data);
+ const h=Buffer.alloc(30);h.writeUInt32LE(0x04034b50);h.writeUInt16LE(20,4);h.writeUInt16LE(8,8);h.writeUInt16LE(0x21,12);h.writeUInt32LE(checksum,14);h.writeUInt32LE(packed.length,18);h.writeUInt32LE(data.length,22);h.writeUInt16LE(n.length,26);
+ local.push(h,n,packed);
+ const c=Buffer.alloc(46);c.writeUInt32LE(0x02014b50);c.writeUInt16LE(20,4);c.writeUInt16LE(20,6);c.writeUInt16LE(8,10);c.writeUInt16LE(0x21,14);c.writeUInt32LE(checksum,16);c.writeUInt32LE(packed.length,20);c.writeUInt32LE(data.length,24);c.writeUInt16LE(n.length,28);c.writeUInt32LE(offset,42);central.push(c,n);offset+=h.length+n.length+packed.length;
+}
+const directory=Buffer.concat(central), footer=Buffer.alloc(22);footer.writeUInt32LE(0x06054b50);footer.writeUInt16LE(entries.length,8);footer.writeUInt16LE(entries.length,10);footer.writeUInt32LE(directory.length,12);footer.writeUInt32LE(offset,16);
+await fs.mkdir(path.join(root,'release'),{recursive:true});
+await fs.writeFile(path.join(root,'release','ISWeb-Branding-Public.zip'),Buffer.concat([...local,directory,footer]));
+for(const [name,data] of entries){const dest=path.join(root,'release','Public',name);await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,data);}
+console.log('Built overlay ZIP: '+entries.length+' files; seven logos; original server control IDs preserved.');
+return {files:entries.length, zip:path.join(root,'release','ISWeb-Branding-Public.zip')};
+}
+if (typeof process !== 'undefined' && process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await buildRelease(process.argv[2]);

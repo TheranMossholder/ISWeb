@@ -1,0 +1,8 @@
+release/
+branding-patch/
+branded-preview/
+build-branding.ps1
+*.zip
+Web.config
+logs/
+bin/
