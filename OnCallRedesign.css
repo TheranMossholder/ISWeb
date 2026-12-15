@@ -4,6 +4,9 @@
 .brand-oncall .toolstrip::before{content:attr(data-group);display:block;font-size:10px;font-weight:bold;letter-spacing:1px;color:#746873;margin-bottom:8px}
 .brand-oncall .toolstrip[data-group="SHIFT"]{display:none!important}
 .brand-oncall .brand-hide-override-comment{display:none!important}
+.brand-report-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px;background:#f4eff3;border-bottom:1px solid #e6dfe5}
+.brand-report-controls label{font-weight:600;color:#4c2842}.brand-report-controls select{margin-left:8px;max-width:330px}
+.brand-report-controls small{display:block;color:#6a5966;font-size:11px}
 .brand-oncall div[id$="pnlFilter"]{width:380px!important;max-width:calc(100vw - 32px);box-sizing:border-box;z-index:100!important}
 .brand-oncall div[id$="pnlFilter"]>div:last-child{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px!important}
 .brand-oncall div[id$="pnlFilter"] input[type=submit]{margin:0!important;padding:10px 16px;min-width:135px;box-sizing:border-box}
