@@ -77,7 +77,12 @@
         var calendar=root.querySelector('table[id$="OCCalendar"]');
         if(calendar)calendar.querySelectorAll('td').forEach(function(cell){
             if(cell.querySelector('table'))return;
-            var color=cell.style.backgroundColor.replace(/\s/g,'').toLowerCase();
+            var color=window.getComputedStyle(cell).backgroundColor.replace(/\s/g,'').toLowerCase();
+            var coverageLink=cell.querySelector('a');
+            if(coverageLink){
+                var linkColor=window.getComputedStyle(coverageLink).backgroundColor.replace(/\s/g,'').toLowerCase();
+                if(['rgb(40,197,103)','rgb(255,165,0)','rgb(237,103,103)'].indexOf(linkColor)!==-1)color=linkColor;
+            }
             if(color==='rgb(40,197,103)'||color==='#28c567')cell.classList.add('brand-coverage-full');
             if(color==='rgb(255,165,0)'||color==='#ffa500')cell.classList.add('brand-coverage-partial');
             if(color==='rgb(237,103,103)'||color==='#ed6767')cell.classList.add('brand-coverage-none');
