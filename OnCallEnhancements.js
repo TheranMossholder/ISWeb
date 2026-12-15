@@ -29,12 +29,11 @@
         if(!root)return;
         var schedules=root.querySelector('li[id$="liSchedules"]');
         if(schedules){
-            var links=Array.prototype.slice.call(schedules.querySelectorAll('ul a'));
+            var links=Array.prototype.slice.call(schedules.querySelectorAll('ul a')).filter(function(link){var name=link.textContent.trim().toLowerCase();return name!=='schedules'&&name!=='select schedule…'&&name!=='select schedule...';});
             if(links.length){
                 var oldSelect=schedules.querySelector('.brand-schedule-select');if(oldSelect)oldSelect.remove();
                 var scheduleSelect=document.createElement('select');scheduleSelect.className='brand-schedule-select';
                 scheduleSelect.setAttribute('aria-label','Select schedule');
-                scheduleSelect.add(new Option('Select schedule…',''));
                 var heading=root.querySelector('h2');var current=heading?heading.textContent.trim():'';
                 links.forEach(function(link,index){var name=link.textContent.trim();scheduleSelect.add(new Option(name,String(index)));if(name===current)scheduleSelect.value=String(index);});
                 scheduleSelect.addEventListener('change',function(){if(scheduleSelect.value!==''){scheduleSelect.disabled=true;links[Number(scheduleSelect.value)].click();}});
@@ -43,7 +42,7 @@
         }
         var reports=root.querySelector('li[id$="liSpreadSheet"]');
         if(reports){
-            var reportLinks=Array.prototype.slice.call(reports.querySelectorAll('ul a'));
+            var reportLinks=Array.prototype.slice.call(reports.querySelectorAll('ul a')).filter(function(link){return link.textContent.trim().toLowerCase()!=='reports';});
             if(reportLinks.length){
                 var oldReport=reports.querySelector('.brand-report-select');if(oldReport)oldReport.remove();
                 var reportSelect=document.createElement('select');reportSelect.className='brand-report-select';reportSelect.setAttribute('aria-label','Select report');
