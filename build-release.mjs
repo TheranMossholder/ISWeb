@@ -16,7 +16,7 @@ for (let i=0; i<zip.readUInt16LE(end+10); i++) {
   const method=zip.readUInt16LE(pos+10), size=zip.readUInt32LE(pos+20);
   const nl=zip.readUInt16LE(pos+28), el=zip.readUInt16LE(pos+30), cl=zip.readUInt16LE(pos+32);
   const name=zip.subarray(pos+46,pos+46+nl).toString(), offset=zip.readUInt32LE(pos+42);
-  if (/\.(aspx|master|css)$/i.test(name)) {
+  if (/\.(aspx|master|css|htm|html)$/i.test(name)) {
     const start=offset+30+zip.readUInt16LE(offset+26)+zip.readUInt16LE(offset+28);
     const bytes=zip.subarray(start,start+size);
     files.set(name, method===0?bytes:method===8?inflateRawSync(bytes):Buffer.alloc(0));
@@ -30,15 +30,26 @@ const strip='<div class="brand-family" aria-label="Our answering service brands"
 const entries=[];
 const add=(name,data)=>entries.push([name,Buffer.isBuffer(data)?data:Buffer.from(data)]);
 const ids=s=>[...s.matchAll(/\bID="([^"]+)"/g)].map(m=>m[1]).join('|');
-for(const name of ['Default.aspx','Login.aspx','UserMain.Master']) {
+const portalTitle='Client Messaging and On Call Portal';
+const logoutDestination='https://test-server.newtownanswering.com/';
+for(const name of ['Default.aspx','Login.aspx','UserMain.Master','LogOff.aspx','Logout.htm']) {
   const original=get(name);
   let result=original.replace('<link href="StyleSheet.css" rel="stylesheet" type="text/css" />','<link href="StyleSheet.css" rel="stylesheet" type="text/css" /><link href="BrandOverrides.css" rel="stylesheet" type="text/css" />')
-    .replace('<h1>Intelligent Series</h1>',strip+'<h1>IS Web <span class="portal-label">Client portal</span></h1>')
+    .replace('<h1>Intelligent Series</h1>',strip+'<h1>'+portalTitle+'</h1>')
     .replace('ID="Image3"','ID="Image3" CssClass="legacy-brand-logo"');
-  if(name!=='UserMain.Master') result=result.replace('<body','<body class="brand-login"').replace('<br />\r\n                    <table','<h2>Welcome back</h2><p>Sign in to access your account.</p>\r\n                    <table');
+  result=result.replace(/<title>[^<]*<\/title>/,'<title>'+portalTitle+'</title>');
+  if(name==='Default.aspx'||name==='Login.aspx') result=result.replace('<body','<body class="brand-login"').replace('<br />\r\n                    <table','<h2>Welcome back</h2><p>Sign in to access your account.</p>\r\n                    <table');
+  if(name==='LogOff.aspx'||name==='Logout.htm') {
+    result=result.replace('</head>','<meta http-equiv="refresh" content="3;url='+logoutDestination+'" />\r\n</head>')
+      .replace('<body>','<body class="brand-login">')
+      .replace(/To Login(?: again)? <a href="default.aspx">Click here<\/a>/,'Redirecting in 3 seconds. <a href="'+logoutDestination+'">Continue to the portal</a>');
+    if(name==='Logout.htm') result=result.replace('<p><img src="Images/Biglogo.jpg" /></p>','').replace('    You have logged out','    <div class="box"><h2>You have signed out</h2>You have logged out').replace('</body>','</div></body>');
+    if(!result.includes('content="3;url='+logoutDestination+'"'))throw Error('Logout redirect missing');
+  }
   if(ids(original)!==ids(result))throw Error('Server controls changed');
   if((result.match(/class="brand-mark"/g)||[]).length!==7||!result.includes('href="BrandOverrides.css"'))throw Error('Branding missing');
   add(name,result);
+  if(name==='Logout.htm') add('Logout.html',result);
 }
 const css=await fs.readFile(path.join(root,'BrandOverrides.css'),'utf8');
 add('BrandOverrides.css',css);
