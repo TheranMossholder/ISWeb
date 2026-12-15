@@ -58,5 +58,13 @@ tr.gridRowAlt { background:#faf9fa; }
 tr.gridRowSelected { background:var(--brand-plum); color:#fff; }
 tr.gridRowSelected a, tr.gridRowSelected a:visited { color:#fff; }
 div.widget h3, div.box h3, div.reportBox>h3, div.confirmationBox>h3, div.modalBox>h3 { background:var(--brand-plum); color:#fff; border-color:var(--brand-plum); }
+/* On Call renders these legacy colors inline; target only its two headers. */
+div[id$="_pnlComment"], div#pnlComment { background-color:var(--brand-plum) !important; color:#fff !important; border-color:var(--brand-plum); border-left:4px solid var(--brand-green); border-radius:6px; }
+table[id$="_OCCalendar"] > tbody > tr:first-child > td,
+table#OCCalendar > tbody > tr:first-child > td,
+table[id$="_OCCalendar"] > tbody > tr:first-child > td table,
+table#OCCalendar > tbody > tr:first-child > td table { background-color:var(--brand-plum) !important; color:#fff !important; }
+table[id$="_OCCalendar"] > tbody > tr:first-child a,
+table#OCCalendar > tbody > tr:first-child a { color:#fff !important; }
 @media(max-width:800px) { .brand-family { flex-wrap:wrap; gap:14px 24px; } .brand-mark { flex:0 1 26%; } }
 @media print { .brand-family { border-bottom:1px solid #999; } div.heading { background:#fff; } div.heading h1, .portal-label { color:#000; } .preview-note { display:none; } }
