@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync, deflateRawSync } from 'node:zlib';
 const root = path.dirname(fileURLToPath(import.meta.url));
-export async function buildRelease(input, version='v0.06') {
+export async function buildRelease(input, version='v0.07') {
 if(!/^v\d+\.\d+$/.test(version))throw Error('Version must use v0.03 format');
 const archiveName='ISWeb-Branding-Public-'+version+'.zip';
 if (!input) throw Error('Usage: node build-release.mjs path/to/ISWeb_Upgrade.zip');
@@ -42,13 +42,15 @@ for(const name of ['Default.aspx','Login.aspx','UserMain.Master','LogOff.aspx','
   result=result.replace(/<title>[^<]*<\/title>/,'<title>'+portalTitle+'</title>');
   if(name==='Default.aspx'||name==='Login.aspx') result=result.replace('<body','<body class="brand-login"').replace('<br />\r\n                    <table','<h2>Welcome back</h2><p>Sign in to access your account.</p>\r\n                    <table');
   if(name==='LogOff.aspx'||name==='Logout.htm'||name==='SessionEnd.htm') {
-    result=result.replaceAll('IS Web application',portalTitle);
+    result=result.replace(/\bIS\s+Web(?:\s+application)?\b/gi,portalTitle);
     result=result.replace('</head>','<meta http-equiv="refresh" content="3;url='+logoutDestination+'" />\r\n</head>')
       .replace('<body>','<body class="brand-login">')
       .replace(/To (?:Login(?: again)?|Log back in) <a href="default.aspx">Click here<\/a>/,'Redirecting in 3 seconds. <a href="'+logoutDestination+'">Continue to the portal</a>');
     if(name==='SessionEnd.htm') result=result.replace('<p><img src="Images/Biglogo.jpg" /></p>','').replace('<div style="margin-left:10px;">','<div class="box"><h2>Your session has ended</h2>').replace('Your web session has ended.','Your session for the '+portalTitle+' has ended.');
     if(name==='Logout.htm') result=result.replace('<p><img src="Images/Biglogo.jpg" /></p>','').replace('    You have logged out','    <div class="box"><h2>You have signed out</h2>You have logged out').replace('</body>','</div></body>');
     if(!result.includes('content="3;url='+logoutDestination+'"'))throw Error('Logout redirect missing');
+    if(/IS\s*Web\s+application/i.test(result))throw Error('Old logout wording remains');
+    result=result.replace('</head>','<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />\r\n<!-- Branding release '+version+' -->\r\n</head>');
   }
   if(name==='SessionEnd.htm') result=entries.find(([entryName])=>entryName==='Logout.htm')[1].toString();
   if(ids(original)!==ids(result))throw Error('Server controls changed');
