@@ -4,9 +4,9 @@ Shared plum and green styling with all seven answering service brands. This repo
 
 Build with Node.js 18 or newer:
 
-    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.16
+    node build-release.mjs "path/to/ISWeb_Upgrade.zip" v0.17
 
-The resulting `release/ISWeb-Branding-Public-v0.16.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
+The resulting `release/ISWeb-Branding-Public-v0.17.zip` is an overlay for the existing IS Web installation, not a standalone website. Supply the next version suffix for each release. Files are at the ZIP root so they merge directly into the Public folder containing Default.aspx, UserMain.Master, and StyleSheet.css.
 
 v0.10 verifies that the old IS Web application wording is absent from logout pages and adds a release marker and cache-control metadata to their HTML. Replace both Logout.htm and Logout.html, as well as SessionEnd.htm and LogOff.aspx, in the active Public directory. If older wording persists, inspect the served page source for “Branding release v0.10” to check whether the updated file is being served. Server/proxy cache headers can override HTML cache hints.
 
@@ -49,3 +49,5 @@ v0.14 hides the Override Comment label and control while preserving its server I
 v0.15 widens the On Call Filter popup to 380px and places Apply Filter/Clear Filter side by side with a 12px gap. Its stacking order is raised above sticky assignment headings. No filtering logic changed.
 
 v0.16 renames Filter to Role Filter, SpreadSheet to Reports, and By Resource to By Contact. Adds By Role (selected day), a second role dropdown over the loaded daily assignment rows, and CSV download / Print-Save as PDF for the visible loaded table. By Role switches to List; it does not query a full month or load additional data. Excel output is CSV, not XLSX. PDF uses the browser print dialog. No external export service is used. Test reports with real data; spreadsheet merged cells may not retain layout in CSV. Add OnCallReports.js on installation.
+
+v0.17 adds Day/Week/Month selection to By Role. Period changes invoke existing List/Week/Month actions; role choices use the existing server Role Filter checkboxes and Apply/Clear actions when available. Date context follows the existing calendar and view navigation. Exports use the loaded table for the current period, not unloaded dates. Test that the chosen role remains filtered after every period change. Week/month controls are compiled Amtelco controls and require live verification of table output and export completeness.
