@@ -27,6 +27,32 @@
         hideTip();
         var root=document.querySelector('.brand-oncall');
         if(!root)return;
+        var schedules=root.querySelector('li[id$="liSchedules"]');
+        if(schedules){
+            var links=Array.prototype.slice.call(schedules.querySelectorAll('ul a'));
+            if(links.length){
+                var oldSelect=schedules.querySelector('.brand-schedule-select');if(oldSelect)oldSelect.remove();
+                var scheduleSelect=document.createElement('select');scheduleSelect.className='brand-schedule-select';
+                scheduleSelect.setAttribute('aria-label','Select schedule');
+                scheduleSelect.add(new Option('Select schedule…',''));
+                var heading=root.querySelector('h2');var current=heading?heading.textContent.trim():'';
+                links.forEach(function(link,index){var name=link.textContent.trim();scheduleSelect.add(new Option(name,String(index)));if(name===current)scheduleSelect.value=String(index);});
+                scheduleSelect.addEventListener('change',function(){if(scheduleSelect.value!==''){scheduleSelect.disabled=true;links[Number(scheduleSelect.value)].click();}});
+                schedules.classList.add('brand-native-schedules');schedules.appendChild(scheduleSelect);
+            }
+        }
+        var reports=root.querySelector('li[id$="liSpreadSheet"]');
+        if(reports){
+            var reportLinks=Array.prototype.slice.call(reports.querySelectorAll('ul a'));
+            if(reportLinks.length){
+                var oldReport=reports.querySelector('.brand-report-select');if(oldReport)oldReport.remove();
+                var reportSelect=document.createElement('select');reportSelect.className='brand-report-select';reportSelect.setAttribute('aria-label','Select report');
+                reportSelect.add(new Option('Select report…',''));
+                reportLinks.forEach(function(link,index){reportSelect.add(new Option(link.textContent.trim(),String(index)));});
+                reportSelect.addEventListener('change',function(){if(reportSelect.value!=='')reportLinks[Number(reportSelect.value)].click();});
+                reports.classList.add('brand-native-reports');reports.appendChild(reportSelect);
+            }
+        }
         ['lnkBtnAssign','lnkBtnOverride','lnkBtnUnassign'].forEach(function(id){
             var link=root.querySelector('[id$="'+id+'"]');
             if(link && link.title){link.setAttribute('data-brand-instructions',link.title);link.removeAttribute('title');}
